@@ -143,12 +143,12 @@ class FdlTelegram:
       input_sd := input[3]
       if input_sd != startDelimiter:
         throw "Invalid repeated SD"
-      input_ed := input[input.size-1]
+      input_ed := input[input.size - 1]
       if input_ed != ED:
         throw "Invalid End Delimiter"
-      if input[input.size-2] != (calc_fcs input[4..input.size-2]):
+      if input[input.size - 2] != (calc_fcs input[4..input.size - 2]):
         throw "Invalid checksum"
-      input_du := input[7..input.size-2]
+      input_du := input[7..input.size - 2]
       /*
       if input_du.size != 0 and input_du != input_le - 3:
         print input_du
@@ -167,7 +167,7 @@ class FdlTelegram:
         input_sa ^= ADDRESS_EXT
         input_dsap = input[7]
         input_ssap = input[8]
-        input_du = input[9..input.size-2]
+        input_du = input[9..input.size - 2]
       fdlTelegram = FdlTelegramVariableData --da=input_da --sa=input_sa --fc=input_fc --dae=input_dsap --sae=input_ssap --du=input_du
       return fdlTelegram
 
@@ -177,12 +177,12 @@ class FdlTelegram:
         throw "Invalid Fixed length data FDL telegram"
       if input[13] != ED:
         throw "Invalid End Delimiter"
-      if input[input.size-2] != (calc_fcs input[1..input.size-2]):
+      if input[input.size - 2] != (calc_fcs input[1..input.size - 2]):
         throw "Invalid checksum"
       input_da := input[1] 
       input_sa := input[2]
       input_fc := input[3]
-      input_du := input[4..input.size-2]
+      input_du := input[4..input.size - 2]
       fdlTelegram = FdlTelegramFixedData --da=input_da --sa=input_sa --fc=input_fc --du=input_du
       return fdlTelegram
 
